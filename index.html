@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TransferGuide Blog — Independent Peer-to-Peer Payment Guides &amp; Troubleshooting</title>
+  <meta name="description" content="Independent blog covering peer-to-peer bank transfer guides, pending payment troubleshooting, app setup checklists, and everyday payment safety tips." />
+  <style>
+    :root {
+      --accent: #0f5c5c;
+      --accent-dark: #0a4242;
+      --accent-soft: #ecf5f5;
+      --ink: #111827;
+      --body: #374151;
+      --muted: #64748b;
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --notice-bg: #f3f6f8;
+      --notice-text: #334155;
+      --serif: Georgia, "Times New Roman", Times, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Independent Disclosure Strip */
+    .disclosure-bar {
+      background: var(--notice-bg);
+      color: var(--notice-text);
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      padding: 9px 16px;
+      text-align: center;
+      line-height: 1.45;
+    }
+    .disclosure-bar strong { color: var(--ink); }
+
+    /* Site Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .brand-tag {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--body); }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .header-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .header-phone:hover {
+      background: var(--accent-dark);
+      text-decoration: none;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    /* Intro Masthead */
+    .masthead {
+      max-width: 760px;
+      margin-bottom: 32px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .masthead h1 {
+      font-family: var(--serif);
+      font-size: 38px;
+      line-height: 1.18;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .masthead p {
+      font-size: 16.5px;
+      color: var(--muted);
+    }
+
+    /* 2-Column Blog Layout */
+    .blog-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* Featured Post */
+    .featured-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 14px rgba(17, 24, 39, 0.03);
+    }
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .featured-card h2 {
+      font-family: var(--serif);
+      font-size: 28px;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .featured-card p {
+      font-size: 15.5px;
+      margin-bottom: 18px;
+    }
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: transparent;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* Filter Bar */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .section-label {
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--ink);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--body);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Article Grid */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .post-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 6px 18px rgba(17, 24, 39, 0.04);
+    }
+    .post-card h3 {
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .post-card p {
+      font-size: 14px;
+      color: var(--body);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .read-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      text-align: left;
+      width: fit-content;
+    }
+    .read-link:hover { text-decoration: underline; }
+
+    /* FAQ / Quick Reference */
+    .faq-section {
+      margin-top: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .faq-section h2 {
+      font-family: var(--serif);
+      font-size: 24px;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    details {
+      border-top: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    details:first-of-type { border-top: none; }
+    summary {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 18px; color: var(--accent); }
+    details[open] summary::after { content: "−"; }
+    details p {
+      margin-top: 10px;
+      font-size: 14.5px;
+      color: var(--body);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .widget {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .widget-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .help-widget {
+      border-top: 4px solid var(--accent);
+    }
+    .help-widget p {
+      font-size: 13.5px;
+      color: var(--body);
+      margin-bottom: 14px;
+    }
+    .phone-card {
+      background: var(--accent-soft);
+      border: 1px solid #cce3e3;
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .phone-card .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+    .phone-card .number {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .phone-card .hours {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .fee-box {
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      line-height: 1.45;
+    }
+    .topic-list {
+      list-style: none;
+      font-size: 14px;
+    }
+    .topic-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topic-list li:last-child { border-bottom: none; }
+    .topic-list button {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 14px;
+      color: var(--body);
+      cursor: pointer;
+    }
+    .topic-list button:hover { color: var(--accent); }
+    .safety-note {
+      font-size: 13px;
+      color: var(--body);
+      background: #f9fafb;
+    }
+
+    /* Footer */
+    footer {
+      background: #111827;
+      color: #d1d5db;
+      padding: 44px 24px 36px;
+      font-size: 13px;
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid #374151;
+    }
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 20px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .footer-top h4 {
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .footer-top p,
+    .footer-top li {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 6px;
+      list-style: none;
+    }
+    .footer-top a { color: #93c5c5; }
+    .disclaimer {
+      padding-top: 20px;
+      color: #9ca3af;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+    .copyright {
+      margin-top: 12px;
+      color: #6b7280;
+      font-size: 12px;
+    }
+
+    /* Modal Reader */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      z-index: 100;
+      padding: 24px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .modal {
+      background: var(--surface);
+      max-width: 720px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 32px;
+      margin: 24px 0;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: #f3f4f6;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .modal h2 {
+      font-family: var(--serif);
+      font-size: 28px;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 10px;
+      padding-right: 36px;
+    }
+    .modal-body p {
+      font-size: 15.5px;
+      margin-bottom: 14px;
+    }
+    .modal-body ul {
+      padding-left: 20px;
+      margin-bottom: 16px;
+    }
+    .modal-body li {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    .modal-callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-top: 18px;
+    }
+
+    /* Mobile Call Bar */
+    .mobile-call-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 15px;
+      z-index: 50;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .blog-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .nav-links { display: none; }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { padding-bottom: 52px; }
+      .masthead h1 { font-size: 29px; }
+      .posts-grid { grid-template-columns: 1fr; }
+      .header-phone { font-size: 12.5px; padding: 8px 12px; }
+      .mobile-call-bar { display: block; }
+      .featured-card { padding: 22px; }
+      .modal { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mandatory Third-Party Disclosure Above the Fold -->
+  <div class="disclosure-bar">
+    <strong>Editorial Notice:</strong> <strong>TransferGuide Blog</strong> is an independent publication and third-party educational guidance desk. We are <strong>not</strong> affiliated with, endorsed by, or an official representative of any bank or peer-to-peer payment network.
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-name">TransferGuide Blog</span>
+        <span class="brand-tag">Independent P2P Payment Notes &amp; Guides</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#guides">Latest Guides</a>
+        <a href="#faq">FAQ</a>
+        <a href="#desk">Reader Desk</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="header-phone" href="tel:+18139345813" aria-label="Call TransferGuide Blog Reader Desk">
+        <span>Call: +1 (813) 934-5813</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- Blog Masthead -->
+    <section class="masthead">
+      <span class="eyebrow">Peer-to-Peer Banking Explained</span>
+      <h1>Plain-English Guides for Faster, Safer Everyday Transfers</h1>
+      <p>Clear walkthroughs covering pending bank transfers, mobile enrollment steps, sending limits, and practical checklists—written by the TransferGuide Blog editorial team.</p>
+    </section>
+
+    <div class="blog-layout">
+
+      <!-- Left Column: Blog Content -->
+      <div>
+
+        <!-- Featured Article -->
+        <article class="featured-card">
+          <span class="pill">Featured Guide</span>
+          <h2>Why Instant Bank Transfers Stay Pending (And What to Check First)</h2>
+          <div class="meta">
+            <span>By TransferGuide Blog Editorial</span>
+            <span>&middot;</span>
+            <span>Updated December 2026</span>
+            <span>&middot;</span>
+            <span>5 min read</span>
+          </div>
+          <p>When a fast payment shows “pending” instead of arriving within minutes, the cause is usually an unconfirmed recipient profile, a routine bank security review, or a rolling limit threshold. Here is a structured checklist to narrow down the issue before contacting your bank.</p>
+          <button class="btn-outline" type="button" data-article="pending">Read full guide &rarr;</button>
+        </article>
+
+        <!-- Articles Feed & Filter -->
+        <section id="guides">
+          <div class="filter-row">
+            <h2 class="section-label">Latest Articles</h2>
+            <div class="filters" role="group" aria-label="Filter articles by topic">
+              <button class="filter-btn active" type="button" data-filter="all">All</button>
+              <button class="filter-btn" type="button" data-filter="pending">Pending</button>
+              <button class="filter-btn" type="button" data-filter="setup">App Setup</button>
+              <button class="filter-btn" type="button" data-filter="limits">Limits</button>
+              <button class="filter-btn" type="button" data-filter="safety">Safety</button>
+            </div>
+          </div>
+
+          <div class="posts-grid" id="postsGrid">
+            <article class="post-card" data-category="setup">
+              <span class="pill">App Setup</span>
+              <h3>Checklist for Linking Your Phone Number or Email Correctly</h3>
+              <div class="meta"><span>4 min read</span><span>&middot;</span><span>December 2026</span></div>
+              <p>A mismatched contact token or an old email tied to another checking account is one of the most common reasons incoming payments stall.</p>
+              <button class="read-link" type="button" data-article="setup">Read guide &rarr;</button>
+            </article>
+
+            <article class="post-card" data-category="limits">
+              <span class="pill">Limits</span>
+              <h3>How Daily and Monthly Sending Limits Actually Work</h3>
+              <div class="meta"><span>4 min read</span><span>&middot;</span><span>December 2026</span></div>
+              <p>Learn why financial institutions set rolling 24-hour and 30-day caps, and why two people using similar apps often see different maximum amounts.</p>
+              <button class="read-link" type="button" data-article="limits">Read guide &rarr;</button>
+            </article>
+
+            <article class="post-card" data-category="safety">
+              <span class="pill">Safety</span>
+              <h3>Sent Money to the Wrong Recipient? Immediate Next Steps</h3>
+              <div class="meta"><span>5 min read</span><span>&middot;</span><span>December 2026</span></div>
+              <p>What to screenshot right away, why you should check whether the recipient is enrolled yet, and how to reach your own bank’s official department safely.</p>
+              <button class="read-link" type="button" data-article="wrong-recipient">Read guide &rarr;</button>
+            </article>
+
+            <article class="post-card" data-category="pending">
+              <span class="pill">Pending</span>
+              <h3>Understanding Weekend, Holiday, and First-Time Review Delays</h3>
+              <div class="meta"><span>3 min read</span><span>&middot;</span><span>December 2026</span></div>
+              <p>Transfers to a brand-new contact or after bank cutoff hours frequently undergo brief automated checks before funds release into checking balances.</p>
+              <button class="read-link" type="button" data-article="delays">Read guide &rarr;</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- FAQ Accordion -->
+        <section id="faq" class="faq-section">
+          <h2>Quick Reader FAQs</h2>
+
+          <details>
+            <summary>Is TransferGuide Blog affiliated with any bank or payment app?</summary>
+            <p>No. TransferGuide Blog is an independent editorial website and optional third-party guidance desk. We do not access user bank accounts, reverse transfers, or represent any financial institution.</p>
+          </details>
+
+          <details>
+            <summary>Will anyone on your phone desk ever ask for my password or verification code?</summary>
+            <p>Never. TransferGuide Blog will never ask for your banking password, PIN, Social Security number, card security code, or one-time passcode. Do not share those details with any third party.</p>
+          </details>
+
+          <details>
+            <summary>How do I handle a fraud claim or account reversal?</summary>
+            <p>Always contact your own bank or credit union directly using the official phone number printed on the back of your debit card or inside your official mobile banking app.</p>
+          </details>
+        </section>
+
+      </div>
+
+      <!-- Right Column: Sticky Sidebar -->
+      <aside class="sidebar">
+
+        <!-- Reader Phone Guidance Desk -->
+        <div id="desk" class="widget help-widget">
+          <h3 class="widget-title">Reader Guidance Desk</h3>
+          <p>Prefer walking through general troubleshooting steps by phone? Speak directly with an independent guide from TransferGuide Blog.</p>
+          <div class="phone-card">
+            <span class="label">Independent Helpline</span>
+            <a class="number" href="tel:+18139345813">+1 (813) 934-5813</a>
+            <span class="hours">Mon–Fri, 9:00 AM – 6:00 PM EST</span>
+          </div>
+          <div class="fee-box">
+            <strong>Fee Disclosure:</strong> All blog articles are free to read. Optional phone desk triage is $0; any extended guided session carries a disclosed flat fee of <strong>$XX</strong> agreed upfront before billing.
+          </div>
+        </div>
+
+        <!-- Topics Widget -->
+        <div class="widget">
+          <h3 class="widget-title">Browse Topics</h3>
+          <ul class="topic-list">
+            <li><button type="button" data-filter-trigger="pending">Pending Transfers</button><span>2</span></li>
+            <li><button type="button" data-filter-trigger="setup">Enrollment &amp; Setup</button><span>1</span></li>
+            <li><button type="button" data-filter-trigger="limits">Sending Limits</button><span>1</span></li>
+            <li><button type="button" data-filter-trigger="safety">Payment Safety</button><span>1</span></li>
+          </ul>
+        </div>
+
+        <!-- Reader Safety Callout -->
+        <div class="widget safety-note">
+          <h3 class="widget-title">Safe Banking Reminder</h3>
+          <p>For account-specific disputes, locked profiles, or unauthorized transfers, always hang up and call the official number printed on the back of your bank card.</p>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="about">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">TransferGuide Blog</div>
+          <p>Independent publication and optional third-party guidance desk dedicated to clear, practical peer-to-peer payment education.</p>
+          <p>Physical Address: [123 Main Street, Suite 400, City, State, ZIP]</p>
+          <p>Phone: <a href="tel:+18139345813">+1 (813) 934-5813</a></p>
+          <p>Email: <a href="mailto:editorial@yourdomain.com">editorial@yourdomain.com</a></p>
+        </div>
+        <div>
+          <h4>Sections</h4>
+          <ul>
+            <li><a href="#guides">Latest Guides</a></li>
+            <li><a href="#faq">Reader FAQs</a></li>
+            <li><a href="#desk">Reader Guidance Desk</a></li>
+            <li><a href="/about">About TransferGuide Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Policies</h4>
+          <ul>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/editorial-policy">Editorial &amp; Disclosure Policy</a></li>
+            <li><a href="/refund-policy">Refund Policy</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Independent Service Notice:</strong> TransferGuide Blog is an independent third-party blog and educational guidance service. We are not affiliated with, sponsored by, or acting on behalf of any bank, credit union, or peer-to-peer payment network. We never request banking passwords, PINs, one-time verification codes, or remote device access. Any third-party trademarks belong solely to their respective owners.
+      </div>
+      <div class="copyright">
+        &copy; 2026 TransferGuide Blog. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Call Bar -->
+  <a class="mobile-call-bar" href="tel:+18139345813">Call Reader Desk: +1 (813) 934-5813</a>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" type="button" id="closeModal" aria-label="Close article">&times;</button>
+      <span class="pill" id="modalTag">Guide</span>
+      <h2 id="modalTitle">Article Title</h2>
+      <div class="meta"><span>By TransferGuide Blog Editorial</span><span>&middot;</span><span>Updated December 2026</span></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const articles = {
+      pending: {
+        tag: "Featured Guide",
+        title: "Why Instant Bank Transfers Stay Pending (And What to Check First)",
+        body: `
+          <p>Peer-to-peer bank transfers usually settle in minutes, yet a transaction can sit in a pending state for several common, non-error reasons.</p>
+          <ul>
+            <li><strong>Unenrolled recipient contact:</strong> If the recipient has not yet linked that exact email address or mobile number inside their own banking app, the transfer waits for enrollment.</li>
+            <li><strong>First-time recipient review:</strong> Banks routinely hold initial transfers to a brand-new contact for automated risk checks.</li>
+            <li><strong>Exact spelling check:</strong> Confirm one character is not off in the recipient email address or phone number before attempting to resend.</li>
+            <li><strong>Available balance vs. ledger balance:</strong> Check whether recent deposits have fully cleared in your checking account.</li>
+          </ul>
+          <p>Avoid resending a duplicate payment while the first transfer shows pending, since both transfers may clear once the hold releases.</p>
+          <div class="modal-callout">Need help reviewing general troubleshooting steps? Call TransferGuide Blog's independent Reader Desk at <a href="tel:+18139345813"><strong>+1 (813) 934-5813</strong></a> (Mon–Fri, 9 AM – 6 PM EST). We never ask for logins or verification codes.</div>
+        `
+      },
+      setup: {
+        tag: "App Setup",
+        title: "Checklist for Linking Your Phone Number or Email Correctly",
+        body: `
+          <p>When setting up peer-to-peer payments inside a mobile banking app, small registration mismatches cause most incoming transfer hiccups.</p>
+          <ul>
+            <li><strong>Confirm one active token per bank:</strong> A phone number or email address can typically be actively linked to only one primary checking account at a time.</li>
+            <li><strong>Check verification emails &amp; texts:</strong> Confirm the one-time enrollment confirmation step inside your own official bank app—never share that code with anyone.</li>
+            <li><strong>Update old carrier numbers:</strong> If you changed mobile numbers recently, remove the outdated number in your profile settings before accepting new payments.</li>
+          </ul>
+          <div class="modal-callout">Questions about general setup checklists? Contact TransferGuide Blog at <a href="tel:+18139345813"><strong>+1 (813) 934-5813</strong></a>.</div>
+        `
+      },
+      limits: {
+        tag: "Limits",
+        title: "How Daily and Monthly Sending Limits Actually Work",
+        body: `
+          <p>Every participating bank and credit union sets its own peer-to-peer transfer limits independent of the underlying payment network.</p>
+          <ul>
+            <li><strong>Rolling windows:</strong> A “daily” limit often tracks a rolling 24-hour period rather than resetting strictly at midnight.</li>
+            <li><strong>Account history matters:</strong> Newly opened checking accounts usually start with lower transfer caps until consistent activity builds up.</li>
+            <li><strong>Where to check your limit:</strong> Open your banking app’s transfer settings or review the bank’s official help center article for your specific account tier.</li>
+          </ul>
+          <div class="modal-callout">Need general walkthrough guidance? Call our independent desk at <a href="tel:+18139345813"><strong>+1 (813) 934-5813</strong></a>.</div>
+        `
+      },
+      "wrong-recipient": {
+        tag: "Safety",
+        title: "Sent Money to the Wrong Recipient? Immediate Next Steps",
+        body: `
+          <p>Because peer-to-peer transfers move directly between checking accounts, taking calm, immediate steps gives you the clearest record.</p>
+          <ul>
+            <li><strong>Check cancellation availability:</strong> If the recipient has not yet enrolled that email or phone number, your bank app may display a cancel button next to the pending entry.</li>
+            <li><strong>Document everything:</strong> Take a screenshot of the confirmation screen, date, dollar amount, and recipient contact string for your records.</li>
+            <li><strong>Call your bank directly:</strong> Use the official customer service number printed on the back of your debit card to ask about your institution’s policies.</li>
+          </ul>
+          <div class="modal-callout">Reminder: TransferGuide Blog cannot reverse payments or access bank accounts. Always contact your bank directly for disputes.</div>
+        `
+      },
+      delays: {
+        tag: "Pending",
+        title: "Understanding Weekend, Holiday, and First-Time Review Delays",
+        body: `
+          <p>Although many peer-to-peer transfers operate 24/7, internal bank security reviews and federal holiday cutoffs can still briefly delay settlement.</p>
+          <ul>
+            <li><strong>New payee checks:</strong> Sending a higher-than-usual dollar amount to a first-time contact can trigger a short manual or automated review.</li>
+            <li><strong>Bank maintenance windows:</strong> Late-night Sunday and federal holiday maintenance windows occasionally pause confirmation updates until morning.</li>
+            <li><strong>Check official status alerts:</strong> Log in directly to your bank app (not via text links) to verify whether the bank posted any review alert.</li>
+          </ul>
+          <div class="modal-callout">Prefer talking through general payment concepts? Reach TransferGuide Blog at <a href="tel:+18139345813"><strong>+1 (813) 934-5813</strong></a>.</div>
+        `
+      }
+    };
+
+    // Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const postCards = document.querySelectorAll('.post-card');
+    function applyFilter(category) {
+      filterButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === category));
+      postCards.forEach(card => {
+        card.style.display = (category === 'all' || card.dataset.category === category) ? 'flex' : 'none';
+      });
+    }
+    filterButtons.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+    document.querySelectorAll('[data-filter-trigger]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.filterTrigger);
+        document.getElementById('guides').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Modal Reader
+    const modal = document.getElementById('articleModal');
+    const modalTag = document.getElementById('modalTag');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    document.querySelectorAll('[data-article]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const entry = articles[btn.dataset.article];
+        if (!entry) return;
+        modalTag.textContent = entry.tag;
+        modalTitle.textContent = entry.title;
+        modalBody.innerHTML = entry.body;
+        modal.classList.add('open');
+      });
+    });
+    function closeModal() { modal.classList.remove('open'); }
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
